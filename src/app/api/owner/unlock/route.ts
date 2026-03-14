@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { requireOwner } from "@/lib/owner-auth";
 import {
   createEntryLog,
-  getOwnerApartmentIds,
   recordDoorUnlock,
   recordShellySuccess,
 } from "@/lib/db";
@@ -38,12 +37,7 @@ export async function POST(request: Request) {
     await recordShellySuccess();
     await recordDoorUnlock();
     const ownerName = session.user.name ?? "Owner";
-    const aptIds = await getOwnerApartmentIds(session.user.id);
-    await createEntryLog(
-      ownerName,
-      "owner",
-      aptIds.length > 0 ? aptIds[0] : undefined
-    );
+    await createEntryLog(ownerName, "owner");
 
     return NextResponse.json({
       success: true,
